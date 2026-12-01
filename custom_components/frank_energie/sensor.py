@@ -73,6 +73,7 @@ from .const import (
     DATA_ELECTRICITY,
     DATA_ENODE_CHARGERS,
     DATA_ENODE_VEHICLES,
+    DATA_SMART_CHARGING_RESULTS,
     DATA_GAS,
     DATA_INVOICES,
     DATA_MONTH_INSIGHTS,
@@ -4185,6 +4186,75 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
             }
             if (result := lowest_window(data, 16))
             else {}
+        ),
+    ),
+    FrankEnergieEntityDescription(
+        key="smart_charging_savings",
+        translation_key="smart_charging_savings",
+        icon="mdi:piggy-bank-outline",
+        device_class=SensorDeviceClass.MONETARY,
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=CURRENCY_EURO,
+        suggested_display_precision=2,
+        authenticated=True,
+        service_name=SERVICE_NAME_ENODE_VEHICLES,
+        value_fn=lambda data: (
+            results.savings
+            if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            else None
+        ),
+    ),
+    FrankEnergieEntityDescription(
+        key="smart_charging_bonus",
+        translation_key="smart_charging_bonus",
+        icon="mdi:gift-outline",
+        device_class=SensorDeviceClass.MONETARY,
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=CURRENCY_EURO,
+        suggested_display_precision=2,
+        authenticated=True,
+        service_name=SERVICE_NAME_ENODE_VEHICLES,
+        value_fn=lambda data: (
+            results.smart_charging_bonus
+            if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            else None
+        ),
+    ),
+    FrankEnergieEntityDescription(
+        key="congestion_compensation",
+        translation_key="congestion_compensation",
+        icon="mdi:transmission-tower",
+        device_class=SensorDeviceClass.MONETARY,
+        state_class=SensorStateClass.TOTAL,
+        native_unit_of_measurement=CURRENCY_EURO,
+        suggested_display_precision=2,
+        authenticated=True,
+        service_name=SERVICE_NAME_ENODE_VEHICLES,
+        value_fn=lambda data: (
+            results.congestion_compensation
+            if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            else None
+        ),
+        attr_fn=lambda data: (
+            {"provisional": results.congestion_compensation_provisional}
+            if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            else {}
+        ),
+    ),
+    FrankEnergieEntityDescription(
+        key="smart_charging_charged_energy",
+        translation_key="smart_charging_charged_energy",
+        icon="mdi:ev-station",
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        suggested_display_precision=1,
+        authenticated=True,
+        service_name=SERVICE_NAME_ENODE_VEHICLES,
+        value_fn=lambda data: (
+            results.charged_energy
+            if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            else None
         ),
     ),
 )

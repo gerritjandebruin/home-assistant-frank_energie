@@ -450,6 +450,23 @@
       }
     },
     "sensor": {
+      "congestion_compensation": {
+        "name": "Grid congestion compensation",
+        "state_attributes": {
+          "provisional": {
+            "name": "Provisional"
+          }
+        }
+      },
+      "smart_charging_bonus": {
+        "name": "Smart Charging bonus"
+      },
+      "smart_charging_charged_energy": {
+        "name": "Smart Charging charged energy"
+      },
+      "smart_charging_savings": {
+        "name": "Smart Charging savings"
+      },
       "battery_period_length": {
         "name": "Period length"
       },

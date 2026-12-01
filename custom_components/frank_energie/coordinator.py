@@ -95,6 +95,7 @@ from .const import (
     DATA_ELECTRICITY,
     DATA_ENODE_CHARGERS,
     DATA_ENODE_VEHICLES,
+    DATA_SMART_CHARGING_RESULTS,
     DATA_GAS,
     DATA_INVOICES,
     DATA_MONTH_INSIGHTS,
@@ -138,6 +139,10 @@ from .helpers import (
 from .rate_limit import get_rate_limit_state, rate_limit_update_failed
 from .mutation_queue import MutationQueue
 from .repairs import async_process_device_inventory
+from .smart_charging_results import (
+    SmartChargingResults,
+    async_fetch_smart_charging_results,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -145,6 +150,8 @@ _LOGGER = logging.getLogger(__name__)
 BATTERY_SETTINGS_REFRESH_INTERVAL: Final[timedelta] = timedelta(minutes=30)
 # Retry ambiguous empty responses and transient failures without discarding cache.
 BATTERY_SETTINGS_FAILURE_RETRY_INTERVAL: Final[timedelta] = timedelta(minutes=15)
+# Smart Charging totals only change when a session settles.
+SMART_CHARGING_RESULTS_INTERVAL: Final[timedelta] = timedelta(minutes=30)
 _LOG_AUTH_TOKENS_EXPIRED: Final = (
     "Authentication tokens expired, trying to renew them (%s)"
 )
@@ -460,6 +467,9 @@ class FrankEnergieData(TypedDict):
     """Optional Enode chargers data."""
 
     enode_vehicles: EnodeVehicles | None
+
+    smart_charging_results: SmartChargingResults | None
+    """Account-wide Smart Charging savings, bonus and congestion compensation."""
     """Optional Enode vehicles data."""
 
     batteries: SmartBatteries | None
@@ -541,6 +551,7 @@ def _empty_data() -> FrankEnergieData:
         DATA_BATTERY_STATUS_HISTORY: {},
         DATA_BATTERY_STEERING_STATES: {},
         DATA_ENODE_VEHICLES: None,
+        DATA_SMART_CHARGING_RESULTS: None,
         DATA_PV_SYSTEMS: None,
         DATA_PV_SUMMARY: None,
         DATA_USER_SMART_FEED_IN: None,
@@ -4253,6 +4264,8 @@ class FrankEnergieVehicleCoordinator(FrankEnergieCoordinator):
         self.name = "Frank Energie vehicle coordinator"
         _LOGGER.debug("Initializing %s (country_code=%s)", self.name, self.country_code)
         self.settings_coordinator = settings_coordinator
+        self._smart_charging_results: SmartChargingResults | None = None
+        self._smart_charging_results_at: datetime | None = None
         self.update_interval = timedelta(
             minutes=config_entry.options.get(
                 CONF_INTERVAL_VEHICLES, DEFAULT_INTERVAL_VEHICLES
@@ -4304,11 +4317,41 @@ class FrankEnergieVehicleCoordinator(FrankEnergieCoordinator):
                     DATA_USER_SITES
                 )
             result[DATA_ENODE_VEHICLES] = enode_vehicles
+            result[
+                DATA_SMART_CHARGING_RESULTS
+            ] = await self._async_smart_charging_results(enode_vehicles, now_utc)
             self._process_device_inventory("vehicle", enode_vehicles)
             return result
         except Exception as err:
             await self._handle_fetch_exceptions(err)
             raise UpdateFailed(f"Failed to fetch vehicle data: {err}") from err
+
+    async def _async_smart_charging_results(
+        self, enode_vehicles: EnodeVehicles | None, now_utc: datetime
+    ) -> SmartChargingResults | None:
+        """Return Smart Charging totals, fetched at most every 30 minutes.
+
+        The totals only change when a session settles, while vehicles poll
+        every minute during charging. Failures keep the previous totals.
+        """
+        if not enode_vehicles or not enode_vehicles.vehicles:
+            return None
+        if (
+            self._smart_charging_results_at is not None
+            and now_utc - self._smart_charging_results_at
+            < SMART_CHARGING_RESULTS_INTERVAL
+        ):
+            return self._smart_charging_results
+        try:
+            self._smart_charging_results = await self.async_api_call(
+                "enode_sessions", async_fetch_smart_charging_results, self.api
+            )
+            self._smart_charging_results_at = now_utc
+        except (AuthException, AuthRequiredException, asyncio.CancelledError):
+            raise
+        except Exception as err:  # noqa: BLE001 - totals must not break vehicle polling
+            _LOGGER.debug("Failed to fetch Smart Charging results: %s", err)
+        return self._smart_charging_results
 
 
 class FrankEnergieStatisticsCoordinator(FrankEnergieCoordinator):

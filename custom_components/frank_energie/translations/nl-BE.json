@@ -141,6 +141,23 @@
       }
     },
     "sensor": {
+      "congestion_compensation": {
+        "name": "Netcongestievergoeding",
+        "state_attributes": {
+          "provisional": {
+            "name": "Voorlopig"
+          }
+        }
+      },
+      "smart_charging_bonus": {
+        "name": "Bonus Slim Laden"
+      },
+      "smart_charging_charged_energy": {
+        "name": "Geladen energie Slim Laden"
+      },
+      "smart_charging_savings": {
+        "name": "Besparing Slim Laden"
+      },
       "battery_period_length": {
         "name": "Periodelengte"
       },

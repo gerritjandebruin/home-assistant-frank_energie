@@ -5,7 +5,10 @@
 import asyncio
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, time
+
+# Aliased: loading the ``time`` platform binds the package attribute ``time``
+# to that submodule, which would shadow ``datetime.time`` here.
+from datetime import datetime, time as dt_time
 from collections.abc import Coroutine
 from typing import Any, Final
 from zoneinfo import ZoneInfo
@@ -97,7 +100,9 @@ _DEPENDENT_PLATFORMS: list[str] = [
     Platform.DATETIME,
     Platform.NUMBER,
     Platform.SELECT,
+    Platform.SWITCH,
     Platform.TEXT,
+    Platform.TIME,
 ]
 PLATFORMS: list[str] = [Platform.SENSOR] + _DEPENDENT_PLATFORMS
 
@@ -335,9 +340,9 @@ class FrankEnergieComponent:  # pylint: disable=too-few-public-methods
             # no-op once genuinely up to date, so the extra calls on ticks
             # where nothing changed cost nothing.
             if (
-                time(TOMORROW_PUBLICATION_HOUR_LOCAL, 0)
+                dt_time(TOMORROW_PUBLICATION_HOUR_LOCAL, 0)
                 <= now_local.time()
-                < time(15, 0)
+                < dt_time(15, 0)
             ):
                 # Debug, not info: this now fires up to 8x/day, and
                 # _refresh_tomorrow_cache already logs its own outcome

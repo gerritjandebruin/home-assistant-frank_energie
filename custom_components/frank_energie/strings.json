@@ -238,6 +238,34 @@
         "name": "Charging deadline"
       }
     },
+    "switch": {
+      "solar_charging": {
+        "name": "Solar charging"
+      }
+    },
+    "time": {
+      "departure_time_monday": {
+        "name": "Departure time Monday"
+      },
+      "departure_time_tuesday": {
+        "name": "Departure time Tuesday"
+      },
+      "departure_time_wednesday": {
+        "name": "Departure time Wednesday"
+      },
+      "departure_time_thursday": {
+        "name": "Departure time Thursday"
+      },
+      "departure_time_friday": {
+        "name": "Departure time Friday"
+      },
+      "departure_time_saturday": {
+        "name": "Departure time Saturday"
+      },
+      "departure_time_sunday": {
+        "name": "Departure time Sunday"
+      }
+    },
     "number": {
       "export_electricity_fee": {
         "name": "Export electricity fee"
@@ -1444,6 +1472,9 @@
     }
   },
   "exceptions": {
+    "charge_settings_update_failed": {
+      "message": "Frank Energie did not accept the change to {setting}. Try again later."
+    },
     "price_contract_unavailable": {
       "message": "The selected delivery site does not have a contract for this energy type."
     },

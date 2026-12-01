@@ -238,6 +238,34 @@
         "name": "Heure de départ"
       }
     },
+    "switch": {
+      "solar_charging": {
+        "name": "Recharge solaire"
+      }
+    },
+    "time": {
+      "departure_time_monday": {
+        "name": "Heure de départ lundi"
+      },
+      "departure_time_tuesday": {
+        "name": "Heure de départ mardi"
+      },
+      "departure_time_wednesday": {
+        "name": "Heure de départ mercredi"
+      },
+      "departure_time_thursday": {
+        "name": "Heure de départ jeudi"
+      },
+      "departure_time_friday": {
+        "name": "Heure de départ vendredi"
+      },
+      "departure_time_saturday": {
+        "name": "Heure de départ samedi"
+      },
+      "departure_time_sunday": {
+        "name": "Heure de départ dimanche"
+      }
+    },
     "number": {
       "export_electricity_fee": {
         "name": "Frais d'injection d'électricité"
@@ -1444,6 +1472,9 @@
     }
   },
   "exceptions": {
+    "charge_settings_update_failed": {
+      "message": "Frank Energie n'a pas accepté la modification de {setting}. Réessayez plus tard."
+    },
     "price_contract_unavailable": {
       "message": "Le site de livraison sélectionné n’a pas de contrat pour ce type d’énergie."
     },

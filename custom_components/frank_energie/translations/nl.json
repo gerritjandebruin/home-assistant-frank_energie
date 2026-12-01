@@ -1391,6 +1391,34 @@
         "name": "Vertrektijd"
       }
     },
+    "switch": {
+      "solar_charging": {
+        "name": "Laden op zon"
+      }
+    },
+    "time": {
+      "departure_time_monday": {
+        "name": "Vertrektijd maandag"
+      },
+      "departure_time_tuesday": {
+        "name": "Vertrektijd dinsdag"
+      },
+      "departure_time_wednesday": {
+        "name": "Vertrektijd woensdag"
+      },
+      "departure_time_thursday": {
+        "name": "Vertrektijd donderdag"
+      },
+      "departure_time_friday": {
+        "name": "Vertrektijd vrijdag"
+      },
+      "departure_time_saturday": {
+        "name": "Vertrektijd zaterdag"
+      },
+      "departure_time_sunday": {
+        "name": "Vertrektijd zondag"
+      }
+    },
     "number": {
       "export_electricity_fee": {
         "name": "Terugleverkosten elektriciteit"
@@ -1444,6 +1472,9 @@
     }
   },
   "exceptions": {
+    "charge_settings_update_failed": {
+      "message": "Frank Energie heeft de wijziging van {setting} niet geaccepteerd. Probeer het later opnieuw."
+    },
     "price_contract_unavailable": {
       "message": "De gekozen leveringslocatie heeft geen contract voor dit energietype."
     },

@@ -4199,7 +4199,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_VEHICLES,
         value_fn=lambda data: (
-            results.savings
+            results.total_savings
             if (results := data.get(DATA_SMART_CHARGING_RESULTS))
             else None
         ),
@@ -4215,7 +4215,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_VEHICLES,
         value_fn=lambda data: (
-            results.smart_charging_bonus
+            results.total_smart_charging_bonus
             if (results := data.get(DATA_SMART_CHARGING_RESULTS))
             else None
         ),
@@ -4231,13 +4231,15 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_VEHICLES,
         value_fn=lambda data: (
-            results.congestion_compensation
+            compensation.amount
             if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            and (compensation := results.total_congestion_compensation)
             else None
         ),
         attr_fn=lambda data: (
-            {"provisional": results.congestion_compensation_provisional}
+            {"provisional": compensation.is_provisional}
             if (results := data.get(DATA_SMART_CHARGING_RESULTS))
+            and (compensation := results.total_congestion_compensation)
             else {}
         ),
     ),
@@ -4252,7 +4254,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_VEHICLES,
         value_fn=lambda data: (
-            results.charged_energy
+            results.total_charged_energy
             if (results := data.get(DATA_SMART_CHARGING_RESULTS))
             else None
         ),

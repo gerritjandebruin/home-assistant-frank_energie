@@ -48,6 +48,7 @@ from python_frank_energie.models import (
     ContractPriceResolutionState,
     DeliverySite,
     EnodeChargers,
+    EnodeSessionsTotals,
     EnodeVehicle,
     EnodeVehicles,
     Invoices,
@@ -139,10 +140,6 @@ from .helpers import (
 from .rate_limit import get_rate_limit_state, rate_limit_update_failed
 from .mutation_queue import MutationQueue
 from .repairs import async_process_device_inventory
-from .smart_charging_results import (
-    SmartChargingResults,
-    async_fetch_smart_charging_results,
-)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -467,10 +464,10 @@ class FrankEnergieData(TypedDict):
     """Optional Enode chargers data."""
 
     enode_vehicles: EnodeVehicles | None
-
-    smart_charging_results: SmartChargingResults | None
-    """Account-wide Smart Charging savings, bonus and congestion compensation."""
     """Optional Enode vehicles data."""
+
+    smart_charging_results: EnodeSessionsTotals | None
+    """Account-wide Smart Charging savings, bonus and congestion compensation."""
 
     batteries: SmartBatteries | None
     """Optional smart batteries data."""
@@ -4264,7 +4261,7 @@ class FrankEnergieVehicleCoordinator(FrankEnergieCoordinator):
         self.name = "Frank Energie vehicle coordinator"
         _LOGGER.debug("Initializing %s (country_code=%s)", self.name, self.country_code)
         self.settings_coordinator = settings_coordinator
-        self._smart_charging_results: SmartChargingResults | None = None
+        self._smart_charging_results: EnodeSessionsTotals | None = None
         self._smart_charging_results_at: datetime | None = None
         self.update_interval = timedelta(
             minutes=config_entry.options.get(
@@ -4328,7 +4325,7 @@ class FrankEnergieVehicleCoordinator(FrankEnergieCoordinator):
 
     async def _async_smart_charging_results(
         self, enode_vehicles: EnodeVehicles | None, now_utc: datetime
-    ) -> SmartChargingResults | None:
+    ) -> EnodeSessionsTotals | None:
         """Return Smart Charging totals, fetched at most every 30 minutes.
 
         The totals only change when a session settles, while vehicles poll
@@ -4344,7 +4341,7 @@ class FrankEnergieVehicleCoordinator(FrankEnergieCoordinator):
             return self._smart_charging_results
         try:
             self._smart_charging_results = await self.async_api_call(
-                "enode_sessions", async_fetch_smart_charging_results, self.api
+                "enode_sessions_totals", self.api.enode_sessions_totals
             )
             self._smart_charging_results_at = now_utc
         except (AuthException, AuthRequiredException, asyncio.CancelledError):

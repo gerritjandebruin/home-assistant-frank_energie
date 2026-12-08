@@ -808,6 +808,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
 ] = (
     FrankEnergieBinarySensorDescription(
         key="smartChargingisActivated",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="smartcharging_isactivated",
         icon="mdi:car-electric",
         authenticated=True,
@@ -823,6 +824,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="smartTradingisActivated",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="smarttrading_isactivated",
         icon="mdi:battery-sync",
         authenticated=True,
@@ -838,6 +840,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="smart_feed_in",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="smart_feed_in",
         icon="mdi:solar-power-variant",
         authenticated=True,
@@ -850,6 +853,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="smart_hvac",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="smart_hvac",
         authenticated=True,
         device_class=BinarySensorDeviceClass.RUNNING,
@@ -870,6 +874,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="smart_pv_systems",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="smart_pv_systems",
         icon="mdi:solar-panel",
         authenticated=True,
@@ -896,6 +901,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="has_CO2_compensation",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="co2_compensation",
         icon="mdi:molecule-co2",
         authenticated=True,
@@ -908,6 +914,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="electricity_price_lowest_today",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="electricity_price_lowest_today",
         icon="mdi:arrow-down-bold",
         service_name=SERVICE_NAME_PRICES,
@@ -915,6 +922,7 @@ BINARY_SENSOR_DESCRIPTIONS: tuple[
     ),
     FrankEnergieBinarySensorDescription(
         key="tomorrow_prices_available",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="tomorrow_prices_available",
         icon=ICON,
         service_name=SERVICE_NAME_PRICES,

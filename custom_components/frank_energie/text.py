@@ -2,6 +2,7 @@
 
 from homeassistant.components.text import TextEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -30,6 +31,7 @@ class FrankEnergieInsightPeriod(
 
     _attr_has_entity_name = True
     _attr_translation_key = "insight_period"
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_icon = "mdi:calendar-range"
     _attr_native_min = 4
     _attr_native_max = 10

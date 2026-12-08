@@ -915,6 +915,7 @@ def format_user_name(data: dict) -> str | None:
 STATIC_ENODE_SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     FrankEnergieEntityDescription(
         key="enode_total_chargers",
+        entity_category=EntityCategory.DIAGNOSTIC,
         native_unit_of_measurement=None,
         state_class=None,
         device_class=None,
@@ -935,6 +936,7 @@ STATIC_ENODE_SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="total_charge_capacity",
+        entity_category=EntityCategory.DIAGNOSTIC,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_CHARGERS,
@@ -965,6 +967,7 @@ STATIC_ENODE_SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="total_charge_rate",
+        entity_category=EntityCategory.DIAGNOSTIC,
         native_unit_of_measurement=UnitOfPower.KILO_WATT,
         authenticated=True,
         service_name=SERVICE_NAME_ENODE_CHARGERS,
@@ -1775,6 +1778,7 @@ def _month_insights_description(
     is_cost = kind == "cost"
     return FrankEnergieEntityDescription(
         key=f"month_insights_{commodity}_{metric}",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key=f"month_insights_{commodity}_{metric}",
         authenticated=True,
         requires_known_contract=True,
@@ -1818,6 +1822,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     *_month_insights_descriptions(),
     FrankEnergieEntityDescription(
         key="contract_price_resolution_state",
+        entity_category=EntityCategory.DIAGNOSTIC,
         is_electricity=True,
         translation_key="contract_price_resolution_state",
         device_class=SensorDeviceClass.ENUM,
@@ -1851,6 +1856,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="current_electricity_marketprice",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -1869,6 +1875,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tax",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="current_electricity_price_incl_tax",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -1887,6 +1894,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tax_vat",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="current_electricity_tax_price",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -1906,6 +1914,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_sourcing",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="current_electricity_sourcing_markup",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -1920,6 +1929,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tax_only",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_tax_only",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=5,
@@ -1934,6 +1944,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_fixed_kwh",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_fixed_kwh",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=6,
@@ -1951,6 +1962,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_var_kwh",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_var_kwh",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=6,
@@ -2166,6 +2178,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_previoushour",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_previoushour",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2180,6 +2193,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_nexthour",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_nexthour",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2194,6 +2208,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_previousquarterhour",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_previousquarterhour",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2208,6 +2223,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_nextquarterhour",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_nextquarterhour",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2222,6 +2238,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_market_percent_tax",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_market_percent_tax",
         native_unit_of_measurement=PERCENTAGE,
         suggested_display_precision=0,
@@ -2241,6 +2258,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_all_min",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_all_min",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         value_fn=lambda data: data[DATA_ELECTRICITY].all_min.total,
@@ -2258,6 +2276,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_all_max",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_all_max",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         value_fn=lambda data: (
@@ -2279,6 +2298,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_min",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_tomorrow_min",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,
@@ -2300,6 +2320,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_max",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_tomorrow_max",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,
@@ -2321,6 +2342,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_upcoming_min",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_upcoming_min",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,
@@ -2338,6 +2360,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_upcoming_max",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_upcoming_max",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,
@@ -2355,6 +2378,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_avg_tax",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_today_including_tax",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2365,6 +2389,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_avg_tax_markup",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_today_including_tax_and_markup",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2375,6 +2400,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_avg_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_market_price_today",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         device_class=SensorDeviceClass.MONETARY,
@@ -2384,6 +2410,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_avg_tax_markup",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_tomorrow_including_tax_and_markup",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2397,6 +2424,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_avg",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_tomorrow_all_in",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         device_class=SensorDeviceClass.MONETARY,
@@ -2416,6 +2444,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_avg_tax",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_tomorrow_including_tax",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2430,6 +2459,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tomorrow_avg_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_market_price_tomorrow",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2444,6 +2474,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_market_upcoming",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_market_price_upcoming",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2466,6 +2497,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_upcoming",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_upcoming_market",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2484,6 +2516,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_all",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_all",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2507,6 +2540,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_tax_markup",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="current_electricity_price_incl_tax_markup",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2576,6 +2610,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_hourcount",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_hourcount",
         icon="mdi:numeric-0-box-multiple",
         suggested_display_precision=0,
@@ -2603,6 +2638,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_previoushour_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_previoushour_market",
         suggested_display_precision=3,
         native_unit_of_measurement=UNIT_ELECTRICITY,
@@ -2617,6 +2653,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_nexthour_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_nexthour_market",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2631,6 +2668,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_previousquarterhour_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_previousquarterhour_market",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2645,6 +2683,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_nextquarterhour_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_nextquarterhour_market",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2955,6 +2994,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_electricity_price_upcoming_all_in",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_upcoming_all_in",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -2998,6 +3038,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_electricity_price_upcoming_market",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_upcoming_market",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -3027,6 +3068,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_electricity_price_upcoming_market_tax",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_upcoming_market_tax",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -3056,6 +3098,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_electricity_price_upcoming_market_tax_markup",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_electricity_price_upcoming_market_tax_markup",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=3,
@@ -3178,6 +3221,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="actual_costs_until_last_meter_reading_date",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="actual_costs_until_last_meter_reading_date",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3192,6 +3236,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="expected_costs_until_last_meter_reading_date",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="expected_costs_until_last_meter_reading_date",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3206,6 +3251,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="difference_costs_until_last_meter_reading_date",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="difference_costs_until_last_meter_reading_date",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3220,6 +3266,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="difference_costs_per_day",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="difference_costs_per_day",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3234,6 +3281,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="expected_costs_this_month",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="expected_costs_this_month",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3246,6 +3294,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="expected_costs_per_day_this_month",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="expected_costs_per_day_this_month",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3258,6 +3307,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="costs_per_day_till_now_this_month",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="costs_per_day_till_now_this_month",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3270,6 +3320,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="invoice_previous_period",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="invoice_previous_period",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3296,6 +3347,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="invoice_current_period",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="invoice_current_period",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3321,6 +3373,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="invoice_upcoming_period",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="invoice_upcoming_period",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3346,6 +3399,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="costs_this_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="costs_this_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3363,6 +3417,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="total_costs",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="total_costs",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3393,6 +3448,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_costs_per_month",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_costs_per_month",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3409,6 +3465,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_costs_per_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_costs_per_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3439,6 +3496,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_costs_per_year_corrected",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_costs_per_year_corrected",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3465,6 +3523,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_costs_per_month_previous_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_costs_per_month_previous_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3483,6 +3542,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="average_costs_per_month_this_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="average_costs_per_month_this_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3499,6 +3559,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="expected_costs_this_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="expected_costs_this_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3515,6 +3576,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="costs_previous_year",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="costs_previous_year",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3533,6 +3595,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="costs_electricity_yesterday",
+        entity_category=EntityCategory.DIAGNOSTIC,
         is_electricity=True,
         translation_key="costs_electricity_yesterday",
         device_class=SensorDeviceClass.MONETARY,
@@ -3556,6 +3619,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="usage_electricity_yesterday",
+        entity_category=EntityCategory.DIAGNOSTIC,
         is_electricity=True,
         translation_key="usage_electricity_yesterday",
         icon="mdi:transmission-tower-export",
@@ -3621,6 +3685,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="gains_feed_in_yesterday",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="gains_feed_in_yesterday",
         device_class=SensorDeviceClass.MONETARY,
         state_class=None,
@@ -3642,6 +3707,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="delivered_feed_in_yesterday",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="delivered_feed_in_yesterday",
         icon="mdi:transmission-tower-import",
         device_class=SensorDeviceClass.ENERGY,
@@ -3664,6 +3730,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="advanced_payment_amount",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="advanced_payment_amount",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
@@ -3692,6 +3759,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="status",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="status",
         device_class=SensorDeviceClass.ENUM,
         options=list(SERVICE_STATUSES),
@@ -3720,6 +3788,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="propositionType",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="proposition_type",
         device_class=SensorDeviceClass.ENUM,
         options=["dynamic"],
@@ -3734,6 +3803,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="contractProductName",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="contract_product_name",
         icon="mdi:file-document-check",
         authenticated=True,
@@ -3786,6 +3856,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="countryCode",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="country_code",
         icon="mdi:flag",
         authenticated=True,
@@ -3824,6 +3895,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="preferredAutomaticCollectionDay",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="preferred_automatic_collection_day",
         icon="mdi:bank",
         authenticated=True,
@@ -3866,6 +3938,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="segments",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="segments",
         icon="mdi:segment",
         authenticated=True,
@@ -3875,6 +3948,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="gridOperator",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="grid_operator",
         icon=ICON_TRANSMISSION_TOWER,
         authenticated=True,
@@ -3914,6 +3988,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="meterType",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="meter_type",
         device_class=SensorDeviceClass.ENUM,
         options=["slm"],
@@ -3935,6 +4010,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="contractStartDate",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="contract_start_date",
         icon="mdi:file-document-outline",
         authenticated=True,
@@ -3960,6 +4036,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="EleccontractStatus",
+        entity_category=EntityCategory.DIAGNOSTIC,
         is_electricity=True,
         translation_key="elec_contract_status",
         device_class=SensorDeviceClass.ENUM,
@@ -4014,6 +4091,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="deliveryStartDate",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="delivery_start_date",
         icon="mdi:calendar-clock",
         authenticated=True,
@@ -4039,6 +4117,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="firstMeterReadingDate",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="first_meter_reading_date",
         icon="mdi:calendar-clock",
         authenticated=True,
@@ -4051,6 +4130,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="lastMeterReadingDate",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="last_meter_reading_date",
         icon="mdi:calendar-clock",
         authenticated=True,
@@ -4063,6 +4143,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="treesCount",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="trees_count",
         icon="mdi:tree-outline",
         authenticated=True,
@@ -4075,6 +4156,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="friendsCount",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="friends_count",
         icon="mdi:account-group",
         authenticated=True,
@@ -4150,6 +4232,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_lowest_4p",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_lowest_4p",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,
@@ -4169,6 +4252,7 @@ SENSOR_TYPES: tuple[FrankEnergieEntityDescription, ...] = (
     ),
     FrankEnergieEntityDescription(
         key="elec_lowest_16p",
+        entity_category=EntityCategory.DIAGNOSTIC,
         translation_key="elec_lowest_16p",
         native_unit_of_measurement=UNIT_ELECTRICITY,
         suggested_display_precision=4,

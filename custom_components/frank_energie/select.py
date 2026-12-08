@@ -11,6 +11,7 @@ from typing import Any
 
 from homeassistant.components.select import SelectEntity, SelectEntityDescription
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
@@ -254,6 +255,7 @@ class FrankEnergieResolutionSelect(CoordinatorEntity, SelectEntity):
     _attr_icon = "mdi:clock-time-four-outline"
     _attr_options = list(DISPLAY_TO_VALUE.keys())
     _attr_translation_key = "resolution"
+    _attr_entity_category = EntityCategory.CONFIG
 
     service_name = SERVICE_NAME_SETTINGS
 

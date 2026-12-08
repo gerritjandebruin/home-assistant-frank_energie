@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -40,6 +41,7 @@ class FrankEnergieButtonEntityDescription(ButtonEntityDescription):
 _PRICE_REFRESH = FrankEnergieButtonEntityDescription(
     key="refresh_prices",
     translation_key="refresh_prices",
+    entity_category=EntityCategory.DIAGNOSTIC,
 )
 _GAS_PRICE_REFRESH = replace(
     _PRICE_REFRESH, key="refresh_gas_prices", service_name=SERVICE_NAME_GAS_PRICES
